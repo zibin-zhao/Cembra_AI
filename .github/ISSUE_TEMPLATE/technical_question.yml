@@ -1,0 +1,26 @@
+name: Technical review question
+description: Ask a public question about architecture, validation, or repository behavior.
+title: "[Technical review] "
+body:
+  - type: markdown
+    attributes:
+      value: Do not include confidential, licensed, participant-level, or private diligence information.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Review area
+      options:
+        - Architecture
+        - Validation governance
+        - Public code
+        - Reproducibility
+        - Security and disclosure boundary
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: Include the relevant public file or section.
+    validations:
+      required: true

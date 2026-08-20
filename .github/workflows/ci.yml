@@ -1,0 +1,65 @@
+name: Public review CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest -q
+      - name: Enforce public repository policy
+        shell: bash
+        run: |
+          set -euo pipefail
+          forbidden=$(find . -type f \
+            \( -iname '*.ppt' -o -iname '*.pptx' -o -iname '*.doc' -o -iname '*.docx' \
+            -o -iname '*.pt' -o -iname '*.pth' -o -iname '*.safetensors' -o -iname '*.npz' \
+            -o -iname '*.pkl' -o -iname '*.parquet' \) -not -path './.git/*' -print)
+          if [ -n "$forbidden" ]; then
+            echo "Forbidden public artifacts detected:"
+            echo "$forbidden"
+            exit 1
+          fi
+          large=$(find . -type f -size +5M -not -path './.git/*' -print)
+          if [ -n "$large" ]; then
+            echo "Files above the public review size limit detected:"
+            echo "$large"
+            exit 1
+          fi
+          github_prefix='github_'
+          github_suffix='pat_[A-Za-z0-9_]{20,}'
+          classic_prefix='gh'
+          classic_suffix='p_[A-Za-z0-9]{20,}'
+          private_begin='-----BEGIN '
+          private_end='.*PRIVATE KEY-----'
+          windows_system='C:\\'
+          windows_user='Users\\'
+          windows_data='D:\\'
+          sensitive_rx="(${github_prefix}${github_suffix}|${classic_prefix}${classic_suffix}|${private_begin}${private_end}|${windows_system}${windows_user}|${windows_data})"
+          if grep -RInE --exclude-dir=.git --exclude='*.svg' --exclude='ci.yml' "$sensitive_rx" .; then
+            echo "Credential-like material or local absolute paths detected."
+            exit 1
+          fi
