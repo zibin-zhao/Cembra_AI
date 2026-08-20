@@ -12,6 +12,8 @@
 > Proprietary model implementations, exact performance results, model weights,
 > protected datasets, and operational parameter locks are intentionally excluded.
 
+![Cembra AI overview: human genetic evidence to audit-ready candidate prioritization](docs/images/overview.png)
+
 ## Start here
 
 - Investors and diligence reviewers: [`VC_REVIEW.md`](VC_REVIEW.md)
