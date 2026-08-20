@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Research data and protected artifacts
+data/
+datasets/
+outputs/
+artifacts/
+checkpoints/
+models/
+private_diligence/
+*.parquet
+*.npz
+*.pkl
+*.pt
+*.pth
+*.safetensors
+
+# Presentations and office exports are not part of the public review edition
+*.ppt
+*.pptx
+*.keynote
+*.pdf
+*.doc
+*.docx
+
+# Local tooling
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
