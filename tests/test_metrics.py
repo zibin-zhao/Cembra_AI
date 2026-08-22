@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from cembra_review.metrics import component_equal_mean, kl_divergence, normalize_distribution
+from cembra_bio.metrics import component_equal_mean, kl_divergence, normalize_distribution
 
 
 def test_normalization_and_kl_identity():

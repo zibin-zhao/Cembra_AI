@@ -1,6 +1,6 @@
 import pytest
 
-from cembra_review.contracts import ExperimentContract, ModelArm, validate_matched_comparison
+from cembra_bio.contracts import ExperimentContract, ModelArm, validate_matched_comparison
 
 
 def contract(arm: ModelArm, *, architecture: str = "shared", lineage: str = "lineage"):

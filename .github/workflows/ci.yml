@@ -1,4 +1,4 @@
-name: Public review CI
+name: Cembra Bio CI
 
 on:
   push:
@@ -45,7 +45,7 @@ jobs:
           fi
           large=$(find . -type f -size +5M -not -path './.git/*' -print)
           if [ -n "$large" ]; then
-            echo "Files above the public review size limit detected:"
+            echo "Files above the public repository size limit detected:"
             echo "$large"
             exit 1
           fi
@@ -61,5 +61,10 @@ jobs:
           sensitive_rx="(${github_prefix}${github_suffix}|${classic_prefix}${classic_suffix}|${private_begin}${private_end}|${windows_system}${windows_user}|${windows_data})"
           if grep -RInE --exclude-dir=.git --exclude='*.svg' --exclude='ci.yml' "$sensitive_rx" .; then
             echo "Credential-like material or local absolute paths detected."
+            exit 1
+          fi
+          legacy_brand_rx='(VC_REVIEW|\bVC\b|Cembra_AI|Cembra AI|cembra-review|cembra_review|investor|investment|diligence|public review|data room|deal room)'
+          if grep -RIniE --exclude-dir=.git --exclude='*.png' --exclude='ci.yml' "$legacy_brand_rx" .; then
+            echo "Legacy public-facing naming detected."
             exit 1
           fi

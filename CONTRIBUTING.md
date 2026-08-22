@@ -1,7 +1,7 @@
 # Contributing
 
-This is a curated public diligence edition rather than the primary research
-workspace. Contributions should improve public documentation, validation
+This is a curated public research interface rather than the primary research
+workspace. Contributions should improve documentation, validation
 contracts, tests, or security without exposing confidential implementation or
 data.
 
@@ -13,6 +13,6 @@ data.
 4. Run `pytest -q` and the repository policy check.
 5. Confirm that no protected data, exact private metrics, checkpoints, local
    paths, presentations, or confidential artifacts are included.
-6. Open a focused pull request describing the public value and disclosure risk.
+6. Open a focused pull request describing the research value and disclosure risk.
 
 All contributions remain subject to the evaluation-only license.

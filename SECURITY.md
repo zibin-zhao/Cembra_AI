@@ -15,10 +15,10 @@ This repository must not contain:
 - model weights, checkpoints, raw predictions, or private result manifests;
 - licensed third-party datasets;
 - local absolute paths or machine-specific identifiers; or
-- confidential diligence material.
+- confidential research material.
 
 Automated checks reduce risk but do not replace manual review.
 
 ## Supported version
 
-Only the current `main` branch is maintained in this public diligence edition.
+Only the current `main` branch is maintained in this public repository.

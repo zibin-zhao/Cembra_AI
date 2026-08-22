@@ -26,7 +26,7 @@ outputs/
 artifacts/
 checkpoints/
 models/
-private_diligence/
+restricted_materials/
 *.parquet
 *.npz
 *.pkl
@@ -34,7 +34,7 @@ private_diligence/
 *.pth
 *.safetensors
 
-# Presentations and office exports are not part of the public review edition
+# Presentations and office exports are not part of the public repository
 *.ppt
 *.pptx
 *.keynote

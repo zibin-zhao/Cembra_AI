@@ -2,7 +2,7 @@ import copy
 
 import pytest
 
-from cembra_review.artifacts import build_manifest, validate_manifest
+from cembra_bio.artifacts import build_manifest, validate_manifest
 
 
 def test_manifest_round_trip_and_mutation_detection(tmp_path):

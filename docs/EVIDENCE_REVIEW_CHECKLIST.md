@@ -1,7 +1,8 @@
-# Private Diligence Checklist
+# Evidence Review Checklist
 
-This checklist identifies evidence a serious reviewer may request after the
-public technical review. It does not authorize public disclosure.
+Use this checklist when evaluating a new Cembra Bio research claim or planning
+an external validation. It identifies the evidence needed for a reproducible
+review and does not authorize disclosure of protected material.
 
 ## Scientific evidence
 
@@ -15,7 +16,7 @@ public technical review. It does not authorize public disclosure.
 
 ## Engineering evidence
 
-- Private source-code review under confidentiality
+- Source-code inspection within the applicable access boundary
 - Environment and dependency lock
 - Reproducible training and resume demonstration
 - Artifact lineage and mutation-detection demonstration
@@ -30,14 +31,15 @@ public technical review. It does not authorize public disclosure.
 - Third-party model and software license inventory
 - Intellectual-property ownership and contributor record
 
-## Commercial translation
+## Research translation
 
-- Target user and workflow definition
+- Intended scientific user and workflow definition
 - Partner-data requirements
-- External validation plan and budget
+- External validation plan and resources
 - Experimental follow-up strategy
 - Regulatory and clinical-claim boundary
-- Productization milestones and hiring assumptions
+- Criteria for moving from computational evidence to experimental follow-up
 
-Requests should be scoped to the review objective and fulfilled through a
-controlled channel, not the public repository.
+Requests should be scoped to the scientific question and fulfilled through an
+appropriate controlled channel when source terms or participant protections
+require it.
