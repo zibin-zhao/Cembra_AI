@@ -1,11 +1,11 @@
-# Validation Governance
+# Evidence Governance
 
 ## Purpose
 
 Complex biological models can look strong for the wrong reasons: correlated
 variants cross a split, the same study appears in train and test, the preferred
 metric is selected after results are visible, or an attractive secondary number
-is mistaken for biological ranking quality. Cembra AI treats these as system
+is mistaken for biological ranking quality. Cembra Bio treats these as system
 risks rather than analyst judgment calls.
 
 ![Evidence governance loop](images/governance.svg)
@@ -52,9 +52,9 @@ not screenshots or copied scalar summaries.
 The current public edition supports discussion of the first two levels only. It
 does not collapse them into an external, biological, or clinical claim.
 
-## Negative results
+## Stopped candidates
 
 A candidate that misses the preregistered decision criterion is recorded as a
-no-go. The threshold is not weakened, the objective is not swapped, and the
+stop. The threshold is not weakened, the objective is not swapped, and the
 candidate is not promoted on a more flattering secondary metric. This preserves
 research capital by preventing repeated exploration of a closed branch.

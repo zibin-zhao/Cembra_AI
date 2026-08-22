@@ -3,13 +3,19 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cembra-review"
+name = "cembra-bio"
 version = "1.0.0"
-description = "Public validation contracts for the Cembra AI technical diligence edition"
+description = "Evidence-governed contracts for universal genomic transfer-model research"
+readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Evaluation only"}
 authors = [{name = "Zibin Zhao"}]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/zibin-zhao/cembra-bio"
+Documentation = "https://github.com/zibin-zhao/cembra-bio#readme"
+Issues = "https://github.com/zibin-zhao/cembra-bio/issues"
 
 [project.optional-dependencies]
 dev = [

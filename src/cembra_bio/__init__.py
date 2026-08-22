@@ -1,4 +1,4 @@
-"""Public, non-proprietary validation primitives for Cembra AI diligence."""
+"""Public validation primitives for Cembra Bio research workflows."""
 
 from .artifacts import ArtifactRecord, build_manifest, validate_manifest
 from .contracts import ExperimentContract, ModelArm, validate_matched_comparison

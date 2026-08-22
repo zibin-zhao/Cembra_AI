@@ -1,4 +1,4 @@
-"""Small artifact-ledger utilities used by the public review examples.
+"""Small artifact-ledger utilities used by the public research examples.
 
 The production system contains additional custody, chronology, and provenance
 controls. This module demonstrates the public contract: every file is identified

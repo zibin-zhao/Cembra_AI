@@ -1,21 +1,21 @@
-# Intellectual Property and Data Boundary
+# Public Research Boundary
 
 ## Why this repository is curated
 
-The full Cembra AI research environment contains proprietary implementation,
+The full Cembra Bio research environment contains proprietary implementation,
 licensed genetics data, model weights, exact operational settings, and detailed
 results. Publishing those materials would create avoidable intellectual-property,
 licensing, and research-governance risk.
 
-This public edition is therefore a **technical diligence surface**, not a source
-distribution of the production system.
+This repository is therefore a **public research interface**, not a source
+distribution of the internal training system.
 
 ## Included publicly
 
 - system architecture and evidence-governance design;
 - representative validation contracts and deterministic artifact utilities;
 - CPU-only tests demonstrating matched comparisons and fail-closed behavior;
-- newcomer and diligence workflows; and
+- getting-started and evidence-review workflows; and
 - security, contribution, and evaluation-only license policies.
 
 ## Excluded from the public repository
@@ -31,9 +31,9 @@ distribution of the production system.
   filesystem paths; and
 - presentations or informal work-in-progress materials.
 
-## Controlled diligence
+## Controlled research access
 
-Exact internal evidence can be reviewed in a controlled data room subject to an
+Exact internal evidence can be reviewed in a controlled environment subject to an
 appropriate confidentiality agreement and source-specific data restrictions.
 Access should be least-privilege, time-bounded, logged, and revocable.
 

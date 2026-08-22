@@ -1,87 +1,102 @@
-# Cembra AI
+# Cembra Bio — Universal Genomic Transfer Models
 
-**Evidence-governed genomic variant prioritization for osteoarthritis research**
+**Universal genomic transfer-model research, with variant prioritization as the current reference application**
 
-[![CI](https://github.com/zibin-zhao/Cembra_AI/actions/workflows/ci.yml/badge.svg)](https://github.com/zibin-zhao/Cembra_AI/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/zibin-zhao/Cembra_AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/zibin-zhao/Cembra_AI/actions/workflows/codeql.yml)
+[![CI](https://github.com/zibin-zhao/cembra-bio/actions/workflows/ci.yml/badge.svg)](https://github.com/zibin-zhao/cembra-bio/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/zibin-zhao/cembra-bio/actions/workflows/codeql.yml/badge.svg)](https://github.com/zibin-zhao/cembra-bio/actions/workflows/codeql.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![License](https://img.shields.io/badge/license-evaluation%20only-8B1E3F)
 
-> **Public technical diligence edition.** This repository explains the system
-> architecture, validation discipline, and representative engineering patterns.
-> Proprietary model implementations, exact performance results, model weights,
-> protected datasets, and operational parameter locks are intentionally excluded.
+> Cembra Bio is a reproducibility-first research framework for testing how
+> genomic representations transfer across biological prediction tasks.
+> “Universal” describes the model interface and research direction; it does
+> not claim that one released model has already been validated across diseases.
 
-![Cembra AI overview: human genetic evidence to audit-ready candidate prioritization](docs/images/overview.png)
+![Cembra Bio reference application: human genetic evidence to audit-ready candidate prioritization](docs/images/overview.png)
 
 ## Start here
 
-- Investors and diligence reviewers: [`VC_REVIEW.md`](VC_REVIEW.md)
-- Technical reviewers: [`docs/TECHNICAL_OVERVIEW.md`](docs/TECHNICAL_OVERVIEW.md)
-- New contributors: [`docs/NEWCOMER_WORKFLOW.md`](docs/NEWCOMER_WORKFLOW.md)
-- Evidence governance: [`docs/VALIDATION_GOVERNANCE.md`](docs/VALIDATION_GOVERNANCE.md)
-- Public/private boundary: [`docs/IP_AND_DATA_BOUNDARY.md`](docs/IP_AND_DATA_BOUNDARY.md)
+- Documentation index: [`docs/README.md`](docs/README.md)
+- Platform orientation: [`PLATFORM_OVERVIEW.md`](PLATFORM_OVERVIEW.md)
+- Architecture and extension points: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- Install and verify: [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md)
+- Evidence standards: [`docs/EVIDENCE_GOVERNANCE.md`](docs/EVIDENCE_GOVERNANCE.md)
+- Public research boundary: [`docs/PUBLIC_RESEARCH_BOUNDARY.md`](docs/PUBLIC_RESEARCH_BOUNDARY.md)
 
-## The problem
+## What this repository is
 
-Human genetic studies identify genomic regions associated with disease, but a
-region can contain many correlated variants. Translating those associations into
-a ranked, testable set of candidate variants remains slow, expensive, and prone
-to false confidence when evaluation boundaries are weak.
+The public package exposes small, reusable contracts for three hard parts of
+transfer-model research:
 
-Cembra AI is designed to turn fine-mapped genetic evidence and genomic context
-into **auditable candidate rankings**. The system is built around a stricter
-question than “can a model produce a high score?”:
+1. **Matched comparisons** keep architecture, candidate view, data split,
+   objective, and optimizer budget fixed while initialization lineage changes.
+2. **Dependency-aware evaluation** treats correlated biological observations
+   as governed components instead of pretending every row is independent.
+3. **Artifact integrity** binds outputs to paths, byte counts, and SHA-256
+   digests and fails closed when an artifact changes.
 
-> Does a pretrained genomic representation improve candidate ranking over an
-> identically controlled model trained from random initialization, under a
-> prospectively locked and leakage-resistant evaluation design?
+The full research system additionally handles data harmonization, genomic
+representations, task-specific heads, out-of-fold prediction, and evidence
+reconstruction. Protected data, model weights, operational settings, and
+internal results are not included in this public repository.
 
-## What is differentiated
+## What “universal” means
 
-1. **Complete-set supervision.** The pipeline preserves full fine-mapping
-   membership and continuous evidence rather than collapsing a locus into a
-   single positive and convenient negatives.
-2. **Matched causal comparison.** Transfer and scratch arms share architecture,
-   folds, training budget, candidate view, and downstream objective. Their
-   initialization lineage is the controlled difference.
-3. **Leakage-resistant topology.** Signals, physical variants, guarded loci, and
-   known dependency groups are kept inside a single evaluation unit.
-4. **Commit-before-measure governance.** Data views, folds, metrics, thresholds,
-   code identity, and raw predictions are committed before result interpretation.
-5. **Negative-result discipline.** A candidate that misses the locked practical
-   effect requirement is stopped, even when secondary metrics look attractive.
+Cembra Bio separates the parts that should vary from the parts that should stay
+fixed:
 
-![Cembra AI architecture](docs/images/architecture.svg)
+| Layer | Varies by application | Stable contract |
+|---|---|---|
+| Biological task | phenotype, cohort, target definition | explicit task and provenance identity |
+| Input context | sequence window, annotations, evidence sources | versioned candidate view |
+| Representation | pretrained, target-blind, or randomized backbone | initialization lineage receipt |
+| Prediction head | ranking or distributional objective | matched training budget |
+| Evaluation | task-appropriate metric | dependency-safe folds and committed predictions |
 
-## Validation status
+This design allows new genomic backbones and biological tasks to be tested
+without silently changing the comparison or evidence standard.
 
-The research infrastructure has completed end-to-end development evaluation,
-including source preservation, reference-build harmonization, graph-governed
-splits, target-blind representation learning, paired out-of-fold fitting, and
-independent result reconstruction.
+## Current reference application
 
-The public repository makes **no clinical, diagnostic, or deployment efficacy
-claim**. External study-family-independent validation remains a required evidence
-boundary before such claims can be considered. Exact internal results are
-available only through controlled diligence under an appropriate confidentiality
-agreement.
+The current internal reference application is **osteoarthritis variant
+prioritization** from fine-mapped human genetic evidence and genomic context.
+It is a case study for the framework, not the definition of the framework and
+not evidence of cross-disease generalization.
 
-## Public repository contents
+The public repository makes **no clinical, diagnostic, or deployment-efficacy
+claim**. Independent cohort validation and biological follow-up remain required
+before stronger claims can be considered.
 
-| Path | Purpose |
-|---|---|
-| `src/cembra_review/` | Representative, non-proprietary validation contracts and artifact utilities |
-| `tests/` | CPU-only tests demonstrating deterministic and fail-closed behavior |
-| `docs/` | Architecture, governance, reviewer workflow, and disclosure boundaries |
-| `.github/workflows/` | Continuous integration, repository policy checks, and CodeQL |
-| `VC_REVIEW.md` | Concise diligence guide and evidence map |
+![Cembra Bio reference architecture](docs/images/architecture.svg)
+
+## Evidence standards
+
+- Data, folds, metrics, comparison roles, and decision criteria are fixed before
+  result interpretation whenever the design permits.
+- Transfer and scratch comparisons are matched on downstream conditions.
+- Raw predictions and manifests are retained so metrics can be reconstructed.
+- Negative outcomes remain part of the evidence record.
+- Claims are limited to the validation level actually reached.
+
+These controls reduce leakage and selection risk; they do not make scientific
+bias impossible. See [`docs/EVIDENCE_GOVERNANCE.md`](docs/EVIDENCE_GOVERNANCE.md).
+
+## Public package
+
+The installable namespace is `cembra_bio`:
+
+```python
+from cembra_bio import ExperimentContract, ModelArm, validate_matched_comparison
+```
+
+It contains representative validation primitives, not a downloadable universal
+model checkpoint or the private training system.
 
 ## Quick verification
 
 ```bash
-git clone https://github.com/zibin-zhao/Cembra_AI.git
-cd Cembra_AI
+git clone https://github.com/zibin-zhao/cembra-bio.git
+cd cembra-bio
 python -m venv .venv
 
 # Windows PowerShell
@@ -93,15 +108,25 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 pytest -q
+ruff check .
 ```
 
-The public test suite does not download genetic data, contact external services,
-or require a GPU.
+The public tests are CPU-only and do not download genetics data, contact
+external services, or require a GPU.
 
-## Commercial and scientific boundary
+## Repository map
 
-Cembra AI is research software, not a medical device. Candidate rankings require
-independent genetic replication and experimental follow-up. The public edition is
-provided for evaluation only; no license to reuse the proprietary system is
-granted. See [`LICENSE`](LICENSE) and
-[`docs/IP_AND_DATA_BOUNDARY.md`](docs/IP_AND_DATA_BOUNDARY.md).
+| Path | Purpose |
+|---|---|
+| `src/cembra_bio/` | Public experiment contracts, metrics, and artifact-integrity utilities |
+| `tests/` | Deterministic tests for matched comparison and fail-closed behavior |
+| `docs/` | Documentation index, architecture, onboarding, evidence governance, and disclosure boundaries |
+| `.github/workflows/` | CI, repository policy checks, and CodeQL |
+| `PLATFORM_OVERVIEW.md` | Plain-language platform and research roadmap |
+
+## Contributing and license
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the public contribution workflow.
+Cembra Bio is research software, not a medical device. The repository is
+publicly inspectable but is **not open source**; the evaluation-only terms in
+[`LICENSE`](LICENSE) remain in force.

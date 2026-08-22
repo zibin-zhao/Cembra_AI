@@ -1,14 +1,14 @@
-name: Technical review question
+name: Research question
 description: Ask a public question about architecture, validation, or repository behavior.
-title: "[Technical review] "
+title: "[Research question] "
 body:
   - type: markdown
     attributes:
-      value: Do not include confidential, licensed, participant-level, or private diligence information.
+      value: Do not include confidential, licensed, participant-level, or protected research information.
   - type: dropdown
     id: area
     attributes:
-      label: Review area
+      label: Research area
       options:
         - Architecture
         - Validation governance
